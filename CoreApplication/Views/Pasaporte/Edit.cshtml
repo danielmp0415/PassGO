@@ -1,0 +1,95 @@
+﻿@model CoreApplication.Models.Pasaporte
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Editar pasaporte";
+    var paises = CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+        .Select(c => new RegionInfo(c.Name))
+        .GroupBy(r => r.EnglishName)
+        .Select(g => g.First())
+        .OrderBy(r => r.EnglishName)
+        .ToList();
+}
+
+<a asp-action="Index" class="volver">Volver a pasaportes</a>
+<h1 class="titulo-pagina">Editar pasaporte</h1>
+
+<div class="row">
+    <div class="col-12 col-xl-8"><div class="tarjeta p-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PasNumero" />
+            <div class="form-group mb-3">
+                <label asp-for="SolNumero" class="control-label"></label>
+                <select asp-for="SolNumero" class="form-control" asp-items="ViewBag.SolNumero"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="UsuNum" class="control-label"></label>
+                <select asp-for="UsuNum" class="form-control" asp-items="ViewBag.UsuNum"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PasNacionalidad" class="control-label"></label>
+                <select asp-for="PasNacionalidad" class="form-control" id="PasNacionalidad">
+                    @foreach (var pais in paises)
+                    {
+                        <option value="@pais.EnglishName" data-code="@pais.TwoLetterISORegionName">@pais.EnglishName</option>
+                    }
+                </select>
+                <span asp-validation-for="PasNacionalidad" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PasCodigoPais" class="control-label"></label>
+                <input asp-for="PasCodigoPais" class="form-control" readonly />
+                <span asp-validation-for="PasCodigoPais" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PasFechaExpedicion" class="control-label"></label>
+                <input asp-for="PasFechaExpedicion" class="form-control" type="date" />
+                <span asp-validation-for="PasFechaExpedicion" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PasFechaExpiracion" class="control-label"></label>
+                <input asp-for="PasFechaExpiracion" class="form-control" type="date" />
+                <span asp-validation-for="PasFechaExpiracion" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="PasFirma" class="control-label"></label>
+                <input asp-for="PasFirma" type="file" accept="image/*" class="form-control" name="FirmaFile" />
+
+                <div id="FirmaPreview">
+                    @if (Model.PasFirma != null && Model.PasFirma.Length > 0)
+                    {
+                        var base64 = Convert.ToBase64String(Model.PasFirma);
+                        var imgSrc = $"data:image/png;base64,{base64}";
+                        <img src="@imgSrc" class="mt-2 mb-2" style="max-width: 100%; height: auto;" />
+                    }
+                </div>
+                <span asp-validation-for="PasFirma" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PasEstado" class="control-label"></label>
+                <select asp-for="PasEstado" class="form-control">
+                    <option>Por Imprimir</option>
+                    <option>Por entregar</option>
+                    <option>Entregado</option>
+                </select>
+                <span asp-validation-for="PasEstado" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+            </div>
+        </form>
+    </div></div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("PasNacionalidad").addEventListener("change", function () {
+            const selectedOption = this.options[this.selectedIndex];
+            const codigo = selectedOption.getAttribute("data-code");
+            document.getElementById("PasCodigoPais").value = codigo;
+        });
+    </script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,72 @@
+﻿@model CoreApplication.ViewModels.PanelViewModel
+@{
+    ViewData["Title"] = "Panel";
+    var hora = DateTime.Now.Hour;
+    var saludo = hora < 12 ? "Buenos días" : hora < 19 ? "Buenas tardes" : "Buenas noches";
+    var cultura = new System.Globalization.CultureInfo("es-DO");
+}
+
+
+<div class="saludo">
+    <h1>@saludo, @(User.Identity?.Name ?? "administrador")</h1>
+    <p>Resumen de @DateTime.Now.ToString("dddd d 'de' MMMM 'de' yyyy", cultura).</p>
+</div>
+
+<section class="cifras" aria-label="Cifras generales">
+    <a class="tarjeta cifra cifra-destacada" asp-controller="Solicitud" asp-action="Index">
+        <span class="etiqueta">Solicitudes por revisar</span>
+        <span class="valor">@Model.SolicitudesPorRevisar</span>
+        <span class="detalle">Pendientes o enviadas, de @Model.SolicitudesTotal en total</span>
+    </a>
+    <a class="tarjeta cifra" asp-controller="Solicitud" asp-action="Index">
+        <span class="etiqueta">Solicitudes aprobadas</span>
+        <span class="valor">@Model.SolicitudesAprobadas</span>
+        <span class="detalle">@Model.SolicitudesDenegadas @(Model.SolicitudesDenegadas == 1 ? "denegada" : "denegadas")</span>
+    </a>
+    <a class="tarjeta cifra" asp-controller="Pasaporte" asp-action="Index">
+        <span class="etiqueta">Pasaportes emitidos</span>
+        <span class="valor">@Model.PasaportesTotal</span>
+        <span class="detalle">@Model.PasaportesEntregados @(Model.PasaportesEntregados == 1 ? "entregado" : "entregados") al ciudadano</span>
+    </a>
+    <a class="tarjeta cifra" asp-controller="Usuario" asp-action="Index">
+        <span class="etiqueta">Ciudadanos registrados</span>
+        <span class="valor">@Model.Usuarios</span>
+        <span class="detalle">@Model.Empleados @(Model.Empleados == 1 ? "empleado" : "empleados") en el sistema</span>
+    </a>
+</section>
+
+<div class="rejilla">
+    <section class="tarjeta bloque">
+        <div class="bloque-titulo">
+            <h2>Últimas solicitudes</h2>
+            <a asp-controller="Solicitud" asp-action="Index">Ver todas</a>
+        </div>
+        @if (Model.Recientes.Any())
+        {
+            <ul class="lista-reciente">
+                @foreach (var s in Model.Recientes)
+                {
+                    <li>
+                        <span class="numero">#@s.Numero</span>
+                        <span>
+                            <a asp-controller="Solicitud" asp-action="Details" asp-route-id="@s.Numero">@(string.IsNullOrEmpty(s.Solicitante) ? "Sin nombre" : s.Solicitante)</a>
+                            <span class="texto-secundario d-block">@(s.Tipo ?? "Sin tipo")@(string.IsNullOrEmpty(s.Oficina) ? "" : ", " + s.Oficina)</span>
+                        </span>
+                        <span class="estado" data-estado="@s.Estado">@(s.Estado ?? "Sin estado")</span>
+                    </li>
+                }
+            </ul>
+            <p class="nota-grafico">Primero las que esperan revisión; después, las más recientes.</p>
+        }
+        else
+        {
+            <p class="barras-vacio">Todavía no hay solicitudes. Aparecerán aquí cuando lleguen desde la web o la caja.</p>
+        }
+    </section>
+
+    <div class="columna">
+        @await Html.PartialAsync("_Barras", ("Solicitudes por estado", Model.SolicitudesPorEstado))
+        @await Html.PartialAsync("_Barras", ("Solicitudes por tipo", Model.SolicitudesPorTipo))
+        @await Html.PartialAsync("_Barras", ("Pasaportes por estado", Model.PasaportesPorEstado))
+    </div>
+</div>

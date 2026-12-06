@@ -1,0 +1,95 @@
+﻿@model IEnumerable<CoreApplication.Models.DatosTutor>
+
+@{
+    ViewData["Title"] = "Tutores";
+}
+
+<div class="encabezado-pagina">
+    <div>
+        <h1>Tutores</h1>
+        <p>Tutores legales asociados a solicitudes de menores.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Nuevo tutor</a>
+</div>
+<div class="tarjeta tabla-tarjeta">
+<table class="table align-middle mb-0">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TutNombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TutApellido)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TutDireccion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TutFechaNacimiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TutPaisNacimiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TutCartaAutorizacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SolNumeroNavigation)
+            </th>
+            <th class="text-end">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TutNombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TutApellido)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TutDireccion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TutFechaNacimiento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TutPaisNacimiento)
+            </td>
+                <td>
+                    @if (item.TutCartaAutorizacion != null && item.TutCartaAutorizacion.Length > 0)
+                    {
+                        var isImage = item.TutCartaAutorizacion[0] == 0xFF && item.TutCartaAutorizacion[1] == 0xD8;
+                        var base64 = Convert.ToBase64String(item.TutCartaAutorizacion);
+                        var mimeType = isImage ? "image/jpeg" : "application/octet-stream";
+
+                        if (isImage)
+                        {
+                            <img src="data:@mimeType;base64,@base64" alt="Carta Autorización" width="100" />
+                        }
+
+                        <br />
+                        <a asp-action="DescargarCartaAutorizacion" asp-route-id="@item.TutNumero" class="btn btn-sm btn-outline-primary mt-1">
+                            Ver Carta Autorización
+                        </a>
+                    }
+                    else
+                    {
+                        <span>No adjunto</span>
+                    }
+                </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.SolNumeroNavigation.SolNumero)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TutNumero" class="accion accion-edit">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.TutNumero" class="accion accion-details">Ver</a>
+                <a asp-action="Delete" asp-route-id="@item.TutNumero" class="accion accion-delete">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>

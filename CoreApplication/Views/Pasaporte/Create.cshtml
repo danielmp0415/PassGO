@@ -1,0 +1,98 @@
+﻿@using System.Globalization
+@model CoreApplication.Models.Pasaporte
+
+@{
+    ViewData["Title"] = "Nuevo pasaporte";
+
+    var regiones = CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+        .Select(c => new RegionInfo(c.Name))
+        .DistinctBy(r => r.EnglishName)
+        .OrderBy(r => r.EnglishName)
+        .ToList();
+}
+
+<a asp-action="Index" class="volver">Volver a pasaportes</a>
+<h1 class="titulo-pagina">Nuevo pasaporte</h1>
+
+<div class="row">
+    <div class="col-12 col-xl-8"><div class="tarjeta p-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="SolNumero" class="control-label"></label>
+                <select asp-for="SolNumero" class="form-control" asp-items="ViewBag.SolNumero"></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="UsuNum" class="control-label"></label>
+                <select asp-for="UsuNum" class="form-control" asp-items="ViewBag.UsuNum"></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PasNacionalidad" class="control-label"></label>
+                <select id="PasNacionalidad" name="PasNacionalidad" class="form-control">
+                    <option value="">Seleccione</option>
+                    @foreach (var region in regiones)
+                    {
+                        <option value="@region.EnglishName" data-code="@region.TwoLetterISORegionName">@region.EnglishName</option>
+                    }
+                </select>
+                <span asp-validation-for="PasNacionalidad" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PasCodigoPais" class="control-label"></label>
+                <input asp-for="PasCodigoPais" class="form-control" readonly id="PasCodigoPais" />
+                <span asp-validation-for="PasCodigoPais" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PasFechaExpedicion" class="control-label"></label>
+                <input asp-for="PasFechaExpedicion" class="form-control" type="date" />
+                <span asp-validation-for="PasFechaExpedicion" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PasFechaExpiracion" class="control-label"></label>
+                <input asp-for="PasFechaExpiracion" class="form-control" type="date" />
+                <span asp-validation-for="PasFechaExpiracion" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PasFirma" class="control-label"></label>
+                <input type="file" name="PasFirmaArchivo" accept="image/*" class="form-control" />
+                <span asp-validation-for="PasFirma" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PasEstado" class="control-label"></label>
+                <select asp-for="PasEstado" class="form-control">
+                    <option value="">Seleccione</option>
+                    <option value="Por imprimir">Por imprimir</option>
+                    <option value="Por entregar">Por entregar</option>
+                    <option value="Entregado">Entregado</option>
+                </select>
+                <span asp-validation-for="PasEstado" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div></div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.getElementById("PasNacionalidad").addEventListener("change", function () {
+            var selectedOption = this.options[this.selectedIndex];
+            var codigo = selectedOption.getAttribute("data-code");
+            document.getElementById("PasCodigoPais").value = codigo || "";
+        });
+    </script>
+}

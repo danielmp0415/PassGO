@@ -1,0 +1,64 @@
+﻿@model CoreApplication.Models.DatosTutor
+
+@{
+    ViewData["Title"] = "Eliminar tutor";
+}
+
+<a asp-action="Index" class="volver">Volver a tutores</a>
+<h1 class="titulo-pagina">Eliminar tutor</h1>
+
+<div class="alert alert-warning">¿Seguro que desea eliminar el tutor? Esta acción no se puede deshacer.</div>
+<div>
+    <div class="tarjeta p-4 mb-3">
+    <dl class="row mb-0 ficha">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutNombre)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutNombre)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutApellido)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutApellido)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutDireccion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutDireccion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutFechaNacimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutFechaNacimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutPaisNacimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutPaisNacimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutCartaAutorizacion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutCartaAutorizacion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolNumeroNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolNumeroNavigation.SolNumero)
+        </dd>
+    </dl>
+    </div>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="TutNumero" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

@@ -1,0 +1,83 @@
+﻿@model CoreApplication.Models.DatosTutor
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Nuevo tutor";
+    var paises = CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+        .Select(c => new RegionInfo(c.Name))
+        .GroupBy(r => r.EnglishName)
+        .Select(g => g.First())
+        .OrderBy(r => r.EnglishName)
+        .ToList();
+}
+
+<a asp-action="Index" class="volver">Volver a tutores</a>
+<h1 class="titulo-pagina">Nuevo tutor</h1>
+
+<div class="row">
+    <div class="col-12 col-xl-8"><div class="tarjeta p-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- SolNumero -->
+            <div class="form-group mb-3">
+                <label asp-for="SolNumero" class="control-label"></label>
+                <select asp-for="SolNumero" class="form-control" asp-items="ViewBag.SolNumero"></select>
+            </div>
+
+            <!-- TutNombre -->
+            <div class="form-group mb-3">
+                <label asp-for="TutNombre" class="control-label"></label>
+                <input asp-for="TutNombre" class="form-control" />
+                <span asp-validation-for="TutNombre" class="text-danger"></span>
+            </div>
+
+            <!-- TutApellido -->
+            <div class="form-group mb-3">
+                <label asp-for="TutApellido" class="control-label"></label>
+                <input asp-for="TutApellido" class="form-control" />
+                <span asp-validation-for="TutApellido" class="text-danger"></span>
+            </div>
+
+            <!-- TutDireccion -->
+            <div class="form-group mb-3">
+                <label asp-for="TutDireccion" class="control-label"></label>
+                <input asp-for="TutDireccion" class="form-control" />
+                <span asp-validation-for="TutDireccion" class="text-danger"></span>
+            </div>
+
+            <!-- TutFechaNacimiento como DatePicker -->
+            <div class="form-group mb-3">
+                <label asp-for="TutFechaNacimiento" class="control-label"></label>
+                <input asp-for="TutFechaNacimiento" class="form-control" type="date" />
+                <span asp-validation-for="TutFechaNacimiento" class="text-danger"></span>
+            </div>
+
+            <!-- TutPaisNacimiento como ComboBox -->
+            <div class="form-group mb-3">
+                <label asp-for="TutPaisNacimiento" class="control-label"></label>
+                <select asp-for="TutPaisNacimiento" class="form-control">
+                    @foreach (var pais in paises)
+                    {
+                        <option value="@pais.EnglishName">@pais.EnglishName</option>
+                    }
+                </select>
+                <span asp-validation-for="TutPaisNacimiento" class="text-danger"></span>
+            </div>
+
+            <!-- TutCartaAutorizacion como File Upload -->
+            <div class="form-group mb-3">
+                <label asp-for="TutCartaAutorizacion" class="control-label">Carta de Autorización</label>
+                <input asp-for="TutCartaAutorizacion" type="file" class="form-control" accept="image/*,application/pdf" />
+                <span asp-validation-for="TutCartaAutorizacion" class="text-danger"></span>
+            </div>
+
+
+            <!-- Botón de enviar -->
+            <div class="form-group mb-3">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div></div>
+</div>
+

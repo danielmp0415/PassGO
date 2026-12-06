@@ -1,0 +1,6 @@
+@Integracion_HostAddress = http://localhost:5053
+
+GET {{Integracion_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

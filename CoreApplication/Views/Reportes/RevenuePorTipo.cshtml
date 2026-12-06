@@ -1,0 +1,46 @@
+﻿@model IEnumerable<CoreApplication.ViewModels.RevenuePorTipoViewModel>
+@{
+    ViewData["Title"] = "Ingresos por tipo de solicitud";
+    var etiquetas = Model.Select(x => x.Tipo).ToArray();
+    var valores = Model.Select(x => x.Total).ToArray();
+}
+<a asp-action="Index" class="volver">Volver a reportes</a>
+<div class="encabezado-pagina">
+    <div>
+        <h1>Ingresos por tipo de solicitud</h1>
+        <p>Monto estimado: RD$ 2,000 por solicitud express y RD$ 1,500 por cualquier otro tipo.</p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="tarjeta p-4 text-center texto-secundario">No hay datos para mostrar.</div>
+}
+else
+{
+    <div class="tarjeta grafico mb-3">
+        <div style="height: 360px"><canvas id="grafico" role="img" aria-label="Ingresos por tipo de solicitud"></canvas></div>
+        
+    </div>
+
+    <div class="tarjeta tabla-tarjeta">
+        <table class="table mb-0">
+            <thead><tr><th>Tipo</th><th class="text-end">Monto</th></tr></thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr><td>@(x.Tipo)</td><td class="text-end">@("RD$ " + x.Total.ToString("N0"))</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        graficoPassGO('grafico', 'bar',
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(etiquetas)),
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(valores)),
+            'Ingresos', function (v) { return 'RD$ ' + Number(v).toLocaleString('es-DO'); });
+    </script>
+}

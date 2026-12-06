@@ -1,0 +1,91 @@
+﻿@model CoreApplication.Models.DatosTutor
+
+@{
+    ViewData["Title"] = "Detalle del tutor";
+}
+
+<a asp-action="Index" class="volver">Volver a tutores</a>
+<h1 class="titulo-pagina">Detalle del tutor</h1>
+
+<div>
+    <div class="tarjeta p-4 mb-3">
+    <dl class="row mb-0 ficha">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutNombre)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutNombre)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutApellido)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutApellido)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutDireccion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutDireccion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutFechaNacimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutFechaNacimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TutPaisNacimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TutPaisNacimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolNumeroNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolNumeroNavigation.SolNumero)
+        </dd>
+        <dd class="col-sm-9">
+            @if (Model.TutCartaAutorizacion != null && Model.TutCartaAutorizacion.Length > 4)
+            {
+                var data = Model.TutCartaAutorizacion;
+                var base64 = Convert.ToBase64String(data);
+                string mimeType;
+
+                if (data[0] == 0xFF && data[1] == 0xD8) // JPEG
+                    mimeType = "image/jpeg";
+                else if (data[0] == 0x89 && data[1] == 0x50 && data[2] == 0x4E && data[3] == 0x47) // PNG
+                    mimeType = "image/png";
+                else if (data[0] == 0x25 && data[1] == 0x50 && data[2] == 0x44 && data[3] == 0x46) // PDF
+                {
+                    <a class="btn btn-outline-secondary" asp-action="DescargarCartaAutorizacion" asp-route-id="@Model.TutNumero" target="_blank">
+                        Ver carta en PDF
+                    </a>
+                    mimeType = null;
+                }
+                else
+                {
+                    <a class="btn btn-outline-secondary" asp-action="DescargarCartaAutorizacion" asp-route-id="@Model.TutNumero" target="_blank">
+                        Descargar carta
+                    </a>
+                    mimeType = null;
+                }
+
+                if (mimeType != null)
+                {
+                    <img src="data:@mimeType;base64,@base64" alt="Carta Autorización" style="max-width:100%; max-height:300px;" class="mt-2" />
+                }
+            }
+            else
+            {
+                <span class="text-muted">No hay carta cargada</span>
+            }
+        </dd>
+    </dl>
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.TutNumero" class="btn btn-primary">Editar</a>
+    
+</div>

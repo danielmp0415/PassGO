@@ -1,0 +1,70 @@
+﻿@model CoreApplication.Models.Pasaporte
+
+@{
+    ViewData["Title"] = "Eliminar pasaporte";
+}
+
+<a asp-action="Index" class="volver">Volver a pasaportes</a>
+<h1 class="titulo-pagina">Eliminar pasaporte</h1>
+
+<div class="alert alert-warning">¿Seguro que desea eliminar el pasaporte? Esta acción no se puede deshacer.</div>
+<div>
+    <div class="tarjeta p-4 mb-3">
+    <dl class="row mb-0 ficha">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasCodigoPais)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasCodigoPais)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasNacionalidad)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasNacionalidad)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasFechaExpedicion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasFechaExpedicion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasFechaExpiracion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasFechaExpiracion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasFirma)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasFirma)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasEstado)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasEstado)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolNumeroNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolNumeroNavigation.SolNumero)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuNumNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuNumNavigation.UsuNum)
+        </dd>
+    </dl>
+    </div>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="PasNumero" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

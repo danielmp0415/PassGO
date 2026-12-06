@@ -1,0 +1,25 @@
+﻿@model (string Titulo, List<CoreApplication.ViewModels.Conteo> Datos)
+@{
+    var maximo = Model.Datos.Count == 0 ? 0 : Model.Datos.Max(d => d.Cantidad);
+}
+<section class="tarjeta bloque">
+    <div class="bloque-titulo"><h2>@Model.Titulo</h2></div>
+    @if (Model.Datos.Count == 0)
+    {
+        <p class="barras-vacio">Sin datos todavía.</p>
+    }
+    else
+    {
+        <ul class="barras">
+            @foreach (var d in Model.Datos)
+            {
+                var ancho = maximo == 0 ? 0 : (int)Math.Round(d.Cantidad * 100.0 / maximo);
+                <li title="@d.Nombre: @d.Cantidad">
+                    <span>@d.Nombre</span>
+                    <span class="pista" aria-hidden="true"><span class="relleno" style="width: @ancho%"></span></span>
+                    <span class="cuenta">@d.Cantidad</span>
+                </li>
+            }
+        </ul>
+    }
+</section>

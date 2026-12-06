@@ -1,0 +1,146 @@
+﻿@model CoreApplication.Models.Solicitud
+
+@{
+    ViewData["Title"] = "Nueva solicitud";
+}
+
+<a asp-action="Index" class="volver">Volver a solicitudes</a>
+<h1 class="titulo-pagina">Nueva solicitud</h1>
+
+<div class="row">
+    <div class="col-12 col-xl-8"><div class="tarjeta p-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="SolCedula" class="control-label"></label>
+                <input asp-for="SolCedula" class="form-control" />
+                <span asp-validation-for="SolCedula" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolCorreo" class="control-label"></label>
+                <input asp-for="SolCorreo" class="form-control" />
+                <span asp-validation-for="SolCorreo" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolTelefono" class="control-label"></label>
+                <input asp-for="SolTelefono" class="form-control" />
+                <span asp-validation-for="SolTelefono" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolOficina" class="control-label"></label>
+                <input asp-for="SolOficina" class="form-control" />
+                <span asp-validation-for="SolOficina" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolRazon" class="control-label"></label>
+                <input asp-for="SolRazon" class="form-control" />
+                <span asp-validation-for="SolRazon" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolNombre" class="control-label"></label>
+                <input asp-for="SolNombre" class="form-control" />
+                <span asp-validation-for="SolNombre" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolApellido" class="control-label"></label>
+                <input asp-for="SolApellido" class="form-control" />
+                <span asp-validation-for="SolApellido" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolDireccion" class="control-label"></label>
+                <input asp-for="SolDireccion" class="form-control" />
+                <span asp-validation-for="SolDireccion" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolFechaNacimiento" class="control-label"></label>
+                <input asp-for="SolFechaNacimiento" type="date" class="form-control" />
+                <span asp-validation-for="SolFechaNacimiento" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolLugarNacimiento" class="control-label"></label>
+                <input asp-for="SolLugarNacimiento" class="form-control" />
+                <span asp-validation-for="SolLugarNacimiento" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolPaisNacimiento" class="control-label"></label>
+                <select asp-for="SolPaisNacimiento" class="form-control" asp-items="ViewBag.Paises">
+                    <option value="">Seleccione un país</option>
+                </select>
+                <span asp-validation-for="SolPaisNacimiento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="SolSexo" class="control-label"></label>
+                <select asp-for="SolSexo" class="form-control">
+                    <option value="">Seleccione...</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Femenino</option>
+                </select>
+                <span asp-validation-for="SolSexo" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolTipo" class="control-label"></label>
+                <select asp-for="SolTipo" class="form-control">
+                    <option value="">Seleccione...</option>
+                    <option value="Normal">Normal</option>
+                    <option value="Express">Express</option>
+                </select>
+                <span asp-validation-for="SolTipo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="SolFoto" class="control-label"></label>
+                <input asp-for="SolFoto" type="file" class="form-control" accept="image/*,application/pdf" />
+                <span asp-validation-for="SolFoto" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolActaNac" class="control-label"></label>
+                <input asp-for="SolActaNac" type="file" class="form-control" accept="image/*,application/pdf" />
+                <span asp-validation-for="SolActaNac" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolFotoCedula" class="control-label"></label>
+                <input asp-for="SolFotoCedula" type="file" class="form-control" accept="image/*,application/pdf" />
+                <span asp-validation-for="SolFotoCedula" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolMotivoRenovacion" class="control-label"></label>
+                <select asp-for="SolMotivoRenovacion" class="form-control">
+                    <option value="">Seleccione...</option>
+                    <option value="Expiracion">Expiración</option>
+                    <option value="Perdida">Pérdida</option>
+                    <option value="Deterioro">Deterioro</option>
+                    <option value="Agotamiento">Agotamiento</option>
+                    <option value="CambioDatos">Cambio de Datos</option>
+                </select>
+                <span asp-validation-for="SolMotivoRenovacion" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="SolEstado" class="control-label"></label>
+                <select asp-for="SolEstado" class="form-control">
+                    <option value="">Seleccione...</option>
+                    <option value="Enviada">Enviada</option>
+                    <option value="Aprobada">Aprobada</option>
+                    <option value="Denegada">Denegada</option>
+                </select>
+                <span asp-validation-for="SolEstado" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="UsuNum" class="control-label"></label>
+                <select asp-for="UsuNum" class="form-control" asp-items="ViewBag.UsuNum"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpNum" class="control-label"></label>
+                <select asp-for="EmpNum" class="form-control" asp-items="ViewBag.EmpNum"></select>
+            </div>
+            <div class="form-group mb-3">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div></div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

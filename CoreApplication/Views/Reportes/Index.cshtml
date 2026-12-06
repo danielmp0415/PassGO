@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Reportes";
+}
+<div class="encabezado-pagina">
+    <div>
+        <h1>Reportes</h1>
+        <p>Gráficos calculados con los datos actuales de CoreDB.</p>
+    </div>
+</div>
+
+<div class="reportes">
+    <a class="tarjeta reporte" asp-action="PasaportesPorFecha">
+        <strong>Pasaportes emitidos por fecha</strong>
+        <span>Cuántos pasaportes se expidieron cada día, en el rango que elija.</span>
+    </a>
+    <a class="tarjeta reporte" asp-action="EntregadosVsPendientes">
+        <strong>Entregados y pendientes</strong>
+        <span>Pasaportes ya retirados por el ciudadano frente a los que faltan por entregar.</span>
+    </a>
+    <a class="tarjeta reporte" asp-action="TendenciaMensualSolicitudes">
+        <strong>Solicitudes por mes</strong>
+        <span>Cantidad de solicitudes agrupadas por mes.</span>
+    </a>
+    <a class="tarjeta reporte" asp-action="RevenuePorTipo">
+        <strong>Ingresos por tipo de solicitud</strong>
+        <span>Monto estimado: RD$ 2,000 por solicitud express y RD$ 1,500 por las demás.</span>
+    </a>
+</div>

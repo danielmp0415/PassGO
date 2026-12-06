@@ -1,0 +1,69 @@
+﻿@model IEnumerable<CoreApplication.Models.Solicitud>
+
+@{
+    ViewData["Title"] = "Solicitudes";
+}
+
+<div class="encabezado-pagina">
+    <div>
+        <h1>Solicitudes</h1>
+        <p>Solicitudes de pasaporte recibidas desde la web y la caja. Abra una solicitud para ver sus documentos.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Nueva solicitud</a>
+</div>
+
+<div class="filtro mb-3">
+    <input type="search" class="form-control" placeholder="Buscar por nombre, cédula, correo u oficina" data-filtrar="#tablaSolicitudes" aria-label="Buscar solicitudes" />
+</div>
+
+<div class="tarjeta tabla-tarjeta">
+<table class="table align-middle mb-0 tabla-compacta" id="tablaSolicitudes">
+    <thead>
+        <tr>
+            <th>Nº</th>
+            <th>Solicitante</th>
+            <th>Cédula</th>
+            <th>Contacto</th>
+            <th>Oficina</th>
+            <th>Tipo</th>
+            <th>Documentos</th>
+            <th>Estado</th>
+            <th class="text-end">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderByDescending(s => s.SolNumero))
+        {
+            var documentos = new[] { item.SolFoto, item.SolFotoCedula, item.SolActaNac }.Count(d => d != null && d.Length > 0);
+            <tr>
+                <td class="numero">@item.SolNumero</td>
+                <td>
+                    <div class="fw-semibold">@item.SolNombre @item.SolApellido</div>
+                    <div class="texto-secundario">@(item.SolFechaNacimiento?.ToString("dd/MM/yyyy") ?? "Sin fecha de nacimiento")</div>
+                </td>
+                <td>@(item.SolCedula ?? "—")</td>
+                <td>
+                    <div>@(item.SolCorreo ?? "—")</div>
+                    <div class="texto-secundario">@item.SolTelefono</div>
+                </td>
+                <td>@(item.SolOficina ?? "—")</td>
+                <td>
+                    <div>@(item.SolTipo ?? "—")</div>
+                    <div class="texto-secundario">@item.SolMotivoRenovacion</div>
+                </td>
+                <td><span class="documentos @(documentos == 3 ? "completos" : "")">@documentos de 3</span></td>
+                <td><span class="estado" data-estado="@item.SolEstado">@(item.SolEstado ?? "Sin estado")</span></td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.SolNumero" class="accion accion-edit">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.SolNumero" class="accion accion-details">Ver</a>
+                    <a asp-action="Delete" asp-route-id="@item.SolNumero" class="accion accion-delete">Eliminar</a>
+                </td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="9" class="vacio">Todavía no hay solicitudes registradas.</td></tr>
+        }
+    </tbody>
+</table>
+</div>

@@ -1,0 +1,173 @@
+﻿@using Microsoft.AspNetCore.Html
+@model CoreApplication.Models.Solicitud
+
+@{
+    ViewData["Title"] = "Detalle de la solicitud";
+}
+@functions {
+    IHtmlContent VerArchivo(byte[] archivo, string altTexto)
+    {
+        if (archivo == null || archivo.Length < 4)
+            return Html.Raw("<em>No hay archivo</em>");
+
+        string mime;
+        if (archivo[0] == 0x25 && archivo[1] == 0x50 && archivo[2] == 0x44 && archivo[3] == 0x46)
+            mime = "application/pdf";
+        else if (archivo[0] == 0xFF && archivo[1] == 0xD8)
+            mime = "image/jpeg";
+        else if (archivo[0] == 0x89 && archivo[1] == 0x50 && archivo[2] == 0x4E && archivo[3] == 0x47)
+            mime = "image/png";
+        else
+            return Html.Raw("<em>Formato no soportado</em>");
+
+        var base64 = Convert.ToBase64String(archivo);
+        if (mime.StartsWith("image"))
+        {
+            return Html.Raw($"<img src=\"data:{mime};base64,{base64}\" alt=\"{altTexto}\" style=\"max-height:150px;\" />");
+        }
+        else if (mime == "application/pdf")
+        {
+            return Html.Raw($"<a href=\"data:{mime};base64,{base64}\" target=\"_blank\">Ver archivo PDF</a>");
+        }
+
+        return Html.Raw("<em>Formato no soportado</em>");
+    }
+}
+
+
+<a asp-action="Index" class="volver">Volver a solicitudes</a>
+<h1 class="titulo-pagina">Detalle de la solicitud</h1>
+
+<div>
+    <div class="tarjeta p-4 mb-3">
+    <dl class="row mb-0 ficha">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolCedula)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolCedula)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolCorreo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolCorreo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolTelefono)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolTelefono)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolOficina)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolOficina)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolRazon)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolRazon)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolNombre)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolNombre)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolApellido)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolApellido)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolDireccion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolDireccion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolFechaNacimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolFechaNacimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolLugarNacimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolLugarNacimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolPaisNacimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolPaisNacimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolSexo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolSexo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolTipo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolTipo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolFoto)
+        </dt>
+        <dd class="col-sm-9">
+            @VerArchivo(Model.SolFoto, "Foto del solicitante")
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolActaNac)
+        </dt>
+        <dd class="col-sm-9">
+            @VerArchivo(Model.SolActaNac, "Acta de nacimiento")
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolFotoCedula)
+        </dt>
+        <dd class="col-sm-9">
+            @VerArchivo(Model.SolFotoCedula, "Foto de la cédula")
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolMotivoRenovacion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolMotivoRenovacion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolEstado)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolEstado)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpNumNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpNumNavigation.EmpNum)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuNumNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuNumNavigation.UsuNum)
+        </dd>
+    </dl>
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.SolNumero" class="btn btn-primary">Editar</a>
+    
+</div>

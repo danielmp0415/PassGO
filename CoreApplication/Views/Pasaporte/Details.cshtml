@@ -1,0 +1,77 @@
+﻿@model CoreApplication.Models.Pasaporte
+
+@{
+    ViewData["Title"] = "Detalle del pasaporte";
+}
+
+<a asp-action="Index" class="volver">Volver a pasaportes</a>
+<h1 class="titulo-pagina">Detalle del pasaporte</h1>
+
+<div>
+    <div class="tarjeta p-4 mb-3">
+    <dl class="row mb-0 ficha">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasCodigoPais)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasCodigoPais)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasNacionalidad)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasNacionalidad)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasFechaExpedicion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasFechaExpedicion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasFechaExpiracion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasFechaExpiracion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasFirma)
+        </dt>
+        <dd class="col-sm-9">
+            @if (Model.PasFirma != null && Model.PasFirma.Length > 0)
+            {
+                var base64 = Convert.ToBase64String(Model.PasFirma);
+                var imgSrc = $"data:image/png;base64,{base64}";
+                <img src="@imgSrc" alt="Firma" style="max-width: 100%; height: auto;" />
+            }
+            else
+            {
+                <p>No firma uploaded.</p>
+            }
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PasEstado)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PasEstado)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.SolNumeroNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.SolNumeroNavigation.SolNumero)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuNumNavigation)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuNumNavigation.UsuNum)
+        </dd>
+    </dl>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.PasNumero" class="btn btn-primary">Editar</a>
+    
+</div>

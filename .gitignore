@@ -1,0 +1,44 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+*.log
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.slnLaunch.user
+launchSettings.local.json
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# NuGet (se restauran al compilar)
+packages/
+*.nupkg
+project.lock.json
+
+# NServiceBus LearningTransport (colas locales en disco)
+learningtransport/
+.learningtransport/
+
+# Secretos locales
+appsettings.*.local.json
+*.pfx
+.env
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Archivos de base de datos (se crean con database/setup.ps1)
+*.mdf
+*.ldf

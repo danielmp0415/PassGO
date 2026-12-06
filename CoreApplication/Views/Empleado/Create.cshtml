@@ -1,0 +1,69 @@
+﻿@model CoreApplication.Models.Empleado
+
+@{
+    ViewData["Title"] = "Nuevo empleado";
+}
+
+<a asp-action="Index" class="volver">Volver a empleados</a>
+<h1 class="titulo-pagina">Nuevo empleado</h1>
+
+<div class="row">
+    <div class="col-12 col-xl-8"><div class="tarjeta p-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpNombre" class="control-label"></label>
+                <input asp-for="EmpNombre" class="form-control" />
+                <span asp-validation-for="EmpNombre" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpApellido" class="control-label"></label>
+                <input asp-for="EmpApellido" class="form-control" />
+                <span asp-validation-for="EmpApellido" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpUsuario" class="control-label"></label>
+                <input asp-for="EmpUsuario" class="form-control" />
+                <span asp-validation-for="EmpUsuario" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpClave" class="control-label"></label>
+                <input asp-for="EmpClave" class="form-control" />
+                <span asp-validation-for="EmpClave" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpCedula" class="control-label"></label>
+                <input asp-for="EmpCedula" class="form-control" />
+                <span asp-validation-for="EmpCedula" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpFechaIngreso" class="control-label"></label>
+                <input asp-for="EmpFechaIngreso" class="form-control" type="date" />
+                <span asp-validation-for="EmpFechaIngreso" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpSexo" class="control-label"></label>
+                <select asp-for="EmpSexo" class="form-control" asp-items="@(new SelectList(new[] { "M", "F" }))">
+                    <option value="">Seleccione...</option>
+                </select>
+                <span asp-validation-for="EmpSexo" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmpRol" class="control-label"></label>
+                <select asp-for="EmpRol" class="form-control" asp-items="@(new SelectList(new[] { "admin", "caja" }))">
+                    <option value="">Seleccione...</option>
+                </select>
+                <span asp-validation-for="EmpRol" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div></div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

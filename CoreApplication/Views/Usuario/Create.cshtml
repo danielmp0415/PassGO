@@ -1,0 +1,51 @@
+﻿@model CoreApplication.Models.Usuario
+
+@{
+    ViewData["Title"] = "Nuevo usuario";
+}
+
+<a asp-action="Index" class="volver">Volver a usuarios</a>
+<h1 class="titulo-pagina">Nuevo usuario</h1>
+
+<div class="row">
+    <div class="col-12 col-xl-8"><div class="tarjeta p-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="UsuNombre" class="control-label"></label>
+                <input asp-for="UsuNombre" class="form-control" />
+                <span asp-validation-for="UsuNombre" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="UsuApellido" class="control-label"></label>
+                <input asp-for="UsuApellido" class="form-control" />
+                <span asp-validation-for="UsuApellido" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="UsuCedula" class="control-label"></label>
+                <input asp-for="UsuCedula" class="form-control" />
+                <span asp-validation-for="UsuCedula" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="UsuClave" class="control-label"></label>
+                <input asp-for="UsuClave" class="form-control" />
+                <span asp-validation-for="UsuClave" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="UsuSexo" class="control-label"></label>
+                <select asp-for="UsuSexo" class="form-control" asp-items="@(new SelectList(new[] { "M", "F" }))">
+                    <option value="">Seleccione...</option>
+                </select>
+                <span asp-validation-for="UsuSexo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div></div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

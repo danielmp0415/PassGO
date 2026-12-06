@@ -1,0 +1,51 @@
+﻿@model IEnumerable<CoreApplication.ViewModels.PasaportesPorFechaViewModel>
+@{
+    ViewData["Title"] = "Pasaportes emitidos por fecha";
+    var etiquetas = Model.Select(x => x.Fecha.ToString("dd/MM/yyyy")).ToArray();
+    var valores = Model.Select(x => x.Cantidad).ToArray();
+}
+<a asp-action="Index" class="volver">Volver a reportes</a>
+<div class="encabezado-pagina">
+    <div>
+        <h1>Pasaportes emitidos por fecha</h1>
+        <p>Pasaportes expedidos cada día. Deje las fechas vacías para ver todo el historial.</p>
+    </div>
+</div>
+<form method="get" asp-action="PasaportesPorFecha" class="tarjeta p-3 mb-3 d-flex flex-wrap align-items-end gap-3">
+    <div><label class="form-label" for="desde">Desde</label><input type="date" class="form-control" id="desde" name="desde" value="@ViewBag.Desde" /></div>
+    <div><label class="form-label" for="hasta">Hasta</label><input type="date" class="form-control" id="hasta" name="hasta" value="@ViewBag.Hasta" /></div>
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+    <a asp-action="PasaportesPorFecha" class="btn btn-outline-secondary">Quitar filtro</a>
+</form>
+@if (!Model.Any())
+{
+    <div class="tarjeta p-4 text-center texto-secundario">No hay datos para mostrar.</div>
+}
+else
+{
+    <div class="tarjeta grafico mb-3">
+        <div style="height: 360px"><canvas id="grafico" role="img" aria-label="Pasaportes emitidos por fecha"></canvas></div>
+        
+    </div>
+
+    <div class="tarjeta tabla-tarjeta">
+        <table class="table mb-0">
+            <thead><tr><th>Fecha de expedición</th><th class="text-end">Pasaportes</th></tr></thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr><td>@(x.Fecha.ToString("dd/MM/yyyy"))</td><td class="text-end">@(x.Cantidad)</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        graficoPassGO('grafico', 'bar',
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(etiquetas)),
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(valores)),
+            'Pasaportes');
+    </script>
+}

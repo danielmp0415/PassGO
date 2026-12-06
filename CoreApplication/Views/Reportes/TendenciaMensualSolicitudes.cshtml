@@ -1,0 +1,46 @@
+﻿@model IEnumerable<CoreApplication.ViewModels.TendenciaMensualViewModel>
+@{
+    ViewData["Title"] = "Solicitudes por mes";
+    var etiquetas = Model.Select(x => x.Periodo).ToArray();
+    var valores = Model.Select(x => x.Cantidad).ToArray();
+}
+<a asp-action="Index" class="volver">Volver a reportes</a>
+<div class="encabezado-pagina">
+    <div>
+        <h1>Solicitudes por mes</h1>
+        <p>Cantidad de solicitudes en cada mes.</p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="tarjeta p-4 text-center texto-secundario">No hay datos para mostrar.</div>
+}
+else
+{
+    <div class="tarjeta grafico mb-3">
+        <div style="height: 360px"><canvas id="grafico" role="img" aria-label="Solicitudes por mes"></canvas></div>
+        <p class="nota-grafico">La base de datos no guarda la fecha en que se hizo cada solicitud, así que este reporte agrupa por la fecha de nacimiento del solicitante.</p>
+    </div>
+
+    <div class="tarjeta tabla-tarjeta">
+        <table class="table mb-0">
+            <thead><tr><th>Mes</th><th class="text-end">Solicitudes</th></tr></thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr><td>@(x.Periodo)</td><td class="text-end">@(x.Cantidad)</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        graficoPassGO('grafico', 'line',
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(etiquetas)),
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(valores)),
+            'Solicitudes');
+    </script>
+}

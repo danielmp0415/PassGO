@@ -1,0 +1,99 @@
+﻿@{
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Activo(string c) => string.Equals(controlador, c, StringComparison.OrdinalIgnoreCase) ? "activo" : "";
+    var autenticado = User.Identity != null && User.Identity.IsAuthenticated;
+    var nombre = User.Identity?.Name ?? "Administrador";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · PassGO Core</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(autenticado ? "con-menu" : "sin-menu")">
+    @if (autenticado)
+    {
+        <aside class="lateral" id="menuLateral">
+            <a class="marca" asp-controller="Home" asp-action="Index">
+                <span class="marca-icono" aria-hidden="true"></span>
+                <span>PassGO <small>Core · Administración</small></span>
+            </a>
+
+            <nav aria-label="Menú principal">
+                <p class="grupo">General</p>
+                <a class="@Activo("Home")" asp-controller="Home" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z" /></svg>
+                    Panel
+                </a>
+                <a class="@Activo("Reportes")" asp-controller="Reportes" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z" /></svg>
+                    Reportes
+                </a>
+
+                <p class="grupo">Trámites</p>
+                <a class="@Activo("Solicitud")" asp-controller="Solicitud" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M9 12h8v1.5H9zm0 4h8v1.5H9z" /></svg>
+                    Solicitudes
+                </a>
+                <a class="@Activo("Pasaporte")" asp-controller="Pasaporte" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6zm6 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm-3 11v1.5h6V18z" /></svg>
+                    Pasaportes
+                </a>
+                <a class="@Activo("DatosTutor")" asp-controller="DatosTutor" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm8 2a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM1 21c0-4 3.5-7 8-7s8 3 8 7zm16.5 0c0-2.2-.8-4.1-2.2-5.5 3.6-.6 7.7 1.4 7.7 5.5z" /></svg>
+                    Tutores
+                </a>
+
+                <p class="grupo">Personas</p>
+                <a class="@Activo("Usuario")" asp-controller="Usuario" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm-9 10c0-5 4-8 9-8s9 3 9 8z" /></svg>
+                    Usuarios
+                </a>
+                <a class="@Activo("Empleado")" asp-controller="Empleado" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4V2h6v2h6v16H3V4zm1.5 0h3V3.5h-3zM12 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm-4.5 9h9c0-2-2-3.5-4.5-3.5S7.5 16 7.5 18z" /></svg>
+                    Empleados
+                </a>
+            </nav>
+
+            <div class="sesion">
+                <span class="avatar" aria-hidden="true">@(nombre.Length > 0 ? nombre.Substring(0, 1).ToUpper() : "A")</span>
+                <span class="sesion-nombre">@nombre<small>Administrador</small></span>
+                <form asp-controller="Cuenta" asp-action="Logout" method="post">
+                    <button type="submit" class="salir" title="Cerrar sesión" aria-label="Cerrar sesión">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H4v18h6v-2H6V5h4zm6.5 4.5-1.4 1.4 2.1 2.1H9v2h8.2l-2.1 2.1 1.4 1.4L21 12z" /></svg>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="principal">
+            <header class="barra-movil">
+                <button type="button" class="abrir-menu" aria-controls="menuLateral" aria-expanded="false" aria-label="Abrir menú">
+                    <span></span><span></span><span></span>
+                </button>
+                <span class="marca-movil">PassGO Core</span>
+            </header>
+            <main class="contenido" role="main">
+                @RenderBody()
+            </main>
+            <footer class="pie">
+                &copy; @DateTime.Now.Year PassGO · Panel de administración del Core
+            </footer>
+        </div>
+    }
+    else
+    {
+        <main role="main">
+            @RenderBody()
+        </main>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

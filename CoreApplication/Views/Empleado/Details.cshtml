@@ -1,0 +1,67 @@
+﻿@model CoreApplication.Models.Empleado
+
+@{
+    ViewData["Title"] = "Detalle del empleado";
+}
+
+<a asp-action="Index" class="volver">Volver a empleados</a>
+<h1 class="titulo-pagina">Detalle del empleado</h1>
+
+<div>
+    <div class="tarjeta p-4 mb-3">
+    <dl class="row mb-0 ficha">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpNombre)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpNombre)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpApellido)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpApellido)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpUsuario)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpUsuario)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpClave)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpClave)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpCedula)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpCedula)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpFechaIngreso)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpFechaIngreso)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpSexo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpSexo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EmpRol)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EmpRol)
+        </dd>
+    </dl>
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.EmpNum" class="btn btn-primary">Editar</a>
+    
+</div>

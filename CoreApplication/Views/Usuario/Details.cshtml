@@ -1,0 +1,49 @@
+﻿@model CoreApplication.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalle del usuario";
+}
+
+<a asp-action="Index" class="volver">Volver a usuarios</a>
+<h1 class="titulo-pagina">Detalle del usuario</h1>
+
+<div>
+    <div class="tarjeta p-4 mb-3">
+    <dl class="row mb-0 ficha">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuNombre)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuNombre)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuApellido)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuApellido)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuCedula)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuCedula)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuClave)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuClave)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.UsuSexo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.UsuSexo)
+        </dd>
+    </dl>
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.UsuNum" class="btn btn-primary">Editar</a>
+    
+</div>
